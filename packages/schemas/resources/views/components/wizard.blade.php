@@ -44,6 +44,7 @@
                 ->toJson()
         }}"
         x-ref="stepsData"
+        wire:ignore
     />
 
     @if (! $isHeaderHidden)
@@ -54,6 +55,7 @@
             role="list"
             x-cloak
             x-ref="header"
+            wire:ignore
             class="fi-sc-wizard-header"
         >
             @foreach ($steps as $step)
@@ -152,7 +154,7 @@
         {{ $step }}
     @endforeach
 
-    <div x-cloak class="fi-sc-wizard-footer">
+    <div x-cloak wire:ignore class="fi-sc-wizard-footer">
         <div
             x-cloak
             @if (! $previousAction->isDisabled())
